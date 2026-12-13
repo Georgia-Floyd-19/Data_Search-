@@ -1,0 +1,68 @@
+source: ecole_demo
+version: 1.0
+tables:
+  - nom_technique: eleves
+    nom_metier: Eleves
+    description: Eleves inscrits dans l'etablissement
+    synonymes:
+      - etudiants
+      - apprenants
+    statut: valide
+    concepts:
+      - nom: Eleve a jour
+        regle: dernier paiement au statut "payé"
+    colonnes:
+      - nom_technique: id
+        type_donnee: integer
+        description_metier: Identifiant unique de l'eleve
+        type_semantique: identifiant
+        autorise_requete: true
+      - nom_technique: nom
+        type_donnee: varchar
+        description_metier: Nom de l'eleve
+        type_semantique: texte
+        autorise_requete: true
+      - nom_technique: classe
+        type_donnee: varchar
+        description_metier: Classe de l'eleve
+        type_semantique: categorie
+        autorise_requete: true
+  - nom_technique: paiements
+    nom_metier: Paiements
+    description: Paiements de scolarite effectues par les eleves
+    synonymes:
+      - reglements
+    statut: valide
+    colonnes:
+      - nom_technique: id
+        type_donnee: integer
+        description_metier: Identifiant unique du paiement
+        type_semantique: identifiant
+        autorise_requete: true
+      - nom_technique: eleve_id
+        type_donnee: integer
+        description_metier: Reference vers l'eleve concerné
+        type_semantique: cle_etrangere
+        autorise_requete: true
+      - nom_technique: montant
+        type_donnee: numeric
+        description_metier: Montant paye
+        type_semantique: montant
+        autorise_requete: true
+      - nom_technique: statut
+        type_donnee: varchar
+        description_metier: Statut du paiement (paye, impaye, partiel)
+        type_semantique: statut
+        autorise_requete: true
+relations:
+  - table_source: paiements
+    colonne_source: eleve_id
+    table_cible: eleves
+    colonne_cible: id
+    type: plusieurs_vers_un
+indicateurs:
+  - nom: Taux de paiement
+    formule: eleves ayant paye / eleves actifs
+    tables_necessaires:
+      - eleves
+      - paiements
