@@ -4,6 +4,7 @@ from app.api.v1 import connectors as connectors_router
 from app.api.v1 import dictionary as dictionary_router
 from app.api.v1 import semantic_dictionary as semantic_router
 from app.api.v1 import translation as translation_router
+from app.api.v1 import security as security_router
 from app.core.database import Base, engine
 from app.core.config import settings
 
@@ -17,6 +18,7 @@ app.include_router(connectors_router.router)
 app.include_router(dictionary_router.router)
 app.include_router(semantic_router.router)
 app.include_router(translation_router.router)
+app.include_router(security_router.router)
 
 
 @app.get("/")
