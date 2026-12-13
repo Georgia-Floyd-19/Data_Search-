@@ -19,6 +19,19 @@ st.set_page_config(
 BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:8000")
 
 # ---------------------------------------------------------------------------
+# Vérification de santé du backend au démarrage
+# ---------------------------------------------------------------------------
+def check_backend_health() -> bool:
+    try:
+        resp = requests.get(f"{BACKEND_URL}/health", timeout=5)
+        return resp.status_code == 200
+    except Exception:
+        return False
+
+if "backend_ok" not in st.session_state:
+    st.session_state.backend_ok = check_backend_health()
+
+# ---------------------------------------------------------------------------
 # État de session
 # ---------------------------------------------------------------------------
 if "connected" not in st.session_state:
@@ -93,6 +106,16 @@ else:
 if page == "Accueil":
     st.title("DataSearch")
     st.subheader("Interrogez votre base de données en langage naturel")
+
+    if not st.session_state.backend_ok:
+        st.error(
+            "🔴 **Backend inaccessible** sur `" + BACKEND_URL + "`.\n\n"
+            "Vérifiez que le conteneur backend est lancé :\n"
+            "1. `docker-compose down`\n"
+            "2. `docker-compose up --build`\n"
+            "3. Testez `http://localhost:8000/health` dans votre navigateur."
+        )
+        st.stop()
 
     st.markdown(
         """
