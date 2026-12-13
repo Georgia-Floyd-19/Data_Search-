@@ -52,7 +52,7 @@ services:
     depends_on:
       - backend
     environment:
-      - BACKEND_URL=${BACKEND_URL}
+      - BACKEND_URL=http://backend:8000
     ports:
       - "8501:8501"
     volumes:

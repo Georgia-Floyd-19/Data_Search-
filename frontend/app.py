@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import requests
 import pandas as pd
@@ -15,7 +16,7 @@ st.set_page_config(
     layout="wide",
 )
 
-BACKEND_URL = st.secrets.get("BACKEND_URL", "http://localhost:8000")
+BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:8000")
 
 # ---------------------------------------------------------------------------
 # État de session
