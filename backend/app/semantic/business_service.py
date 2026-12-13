@@ -9,8 +9,8 @@ from app.semantic.business_models import (
     BusinessConcept,
     BusinessIndicator,
     BusinessTableDescription,
-    DictionaryVersion,
 )
+from app.semantic.models import DictionaryVersion
 from app.semantic.business_schemas import (
     BusinessColumnDescriptionCreate,
     BusinessConceptCreate,

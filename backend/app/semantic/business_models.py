@@ -92,15 +92,4 @@ class BusinessIndicator(Base):
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 
-class DictionaryVersion(Base):
-    """Historique des versions du dictionnaire sémantique (étendu)."""
-
-    __tablename__ = "dictionary_versions"
-
-    id = Column(Integer, primary_key=True, index=True)
-    source_id = Column(String, nullable=False, index=True)
-    version_number = Column(Integer, nullable=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    created_by = Column(String, nullable=True)
-    change_summary = Column(Text, nullable=True)
-    elements_modifies = Column(Text, nullable=True)  # JSON sérialisé
+# DictionaryVersion est définie dans app.semantic.models et importée ici si besoin
